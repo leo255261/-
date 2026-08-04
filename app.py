@@ -6,7 +6,7 @@ from streamlit_folium import st_folium
 
 # 1. 網頁頁面設定
 st.set_page_config(page_title="新北市交通安全分析看板", layout="wide")
-st.title("🚗 新北市 A1 類交通事故原因與固定式測速照相分析")
+st.title(" 新北市 A1 類交通事故原因與固定式測速照相分析")
 st.markdown("本專案使用內政部警政署原始事故數據，分析全台車禍熱點、發生時段，並與新北市固定式測速照相點位進行成效對比。")
 
 # 2. 讀取並清洗資料 (全新防爆 X 軸修正版)
@@ -71,16 +71,16 @@ else:
 # 4. 主要區塊一：關鍵指標摘要 (KPIs)
 col1, col2, col3 = st.columns(3)
 with col1:
-    st.metric(label="📊 當前分析區域車禍事故總件數", value=f"{len(df_acc_filtered):,} 件")
+    st.metric(label="當前分析區域車禍事故總件數", value=f"{len(df_acc_filtered):,} 件")
 with col2:
-    st.metric(label="📸 當前區域測速照相總數", value=f"{len(df_camera_filtered):,} 處")
+    st.metric(label="當前區域測速照相總數", value=f"{len(df_camera_filtered):,} 處")
 with col3:
     sub_reason_col = '肇因研判子類別名稱-主要'
     if sub_reason_col in df_acc_filtered.columns and not df_acc_filtered.empty:
         top_reason = df_acc_filtered[sub_reason_col].value_counts().index[0]
     else:
         top_reason = "尚無數據"
-    st.metric(label="⚠️ 當前區域第一大肇事主因", value=top_reason)
+    st.metric(label="當前區域第一大肇事主因", value=top_reason)
 
 st.markdown("---")
 
@@ -88,60 +88,60 @@ st.markdown("---")
 left_chart, right_chart = st.columns(2)
 
 with left_chart:
-    st.subheader("⏰ 每日各時段事故發生數量 (24小時制)")
+    st.subheader("每日各時段事故發生數量 (24小時制)")
     hourly_counts = df_acc_filtered['小時'].value_counts().sort_index()
     st.line_chart(hourly_counts)
-    st.caption("💡 洞察一（時間錯覺）：折線圖頂峰是否集中在 18 點下班時間？這證明傍晚通勤時間比深夜飆車更危險。")
+    st.caption("洞察一（時間錯覺）：折線圖頂峰是否集中在 18 點下班時間？這證明傍晚通勤時間比深夜飆車更危險。")
 
 with right_chart:
-    st.subheader("📋 前五大主要肇事原因排行 (詳細子類別)")
+    st.subheader("前五大主要肇事原因排行 (詳細子類別)")
     if sub_reason_col in df_acc_filtered.columns and not df_acc_filtered.empty:
         sub_reason_counts = df_acc_filtered[sub_reason_col].value_counts().head(5)
         st.bar_chart(sub_reason_counts)
-        st.caption("💡 洞察二（因地制宜）：精準看出該區車禍究竟是『未依規定讓車』最多，還是『超速』最多。")
+        st.caption("洞察二（因地制宜）：精準看出該區車禍究竟是『未依規定讓車』最多，還是『超速』最多。")
     else:
         st.write("未找到原因欄位")
 
 st.markdown("---")
 
 # 🌟 5.5 主要區塊二點五：大數據深入剖析區 (年齡層與光線、車種完全同步！)
-st.header("🎯 大數據深度剖析")
+st.header(" 大數據深度剖析")
 insight_col1, insight_col2, insight_col3 = st.columns(3) # 改成三欄排版
 
 with insight_col1:
-    st.subheader("💡 隱藏洞察一：光線條件與事故關聯性")
+    st.subheader("隱藏洞察一：光線條件與事故關聯性")
     light_col = '光線名稱'
     if light_col in df_acc_filtered.columns and not df_acc_filtered.empty:
         light_counts = df_acc_filtered[light_col].value_counts().head(5)
         st.bar_chart(light_counts)
-        st.caption("💡 數據解讀：觀察『有照明的夜間/暮光』是否高於『無照明的深夜』？證明視線交替與放鬆戒心更危險。")
+        st.caption("數據解讀：路燈故障或沒開比完全沒裝路燈還要危險兩倍")
     else:
         st.write("未找到『光線名稱』欄位")
 
 with insight_col2:
-    st.subheader("💡 隱藏洞察二：高風險車種排行")
+    st.subheader("隱藏洞察二：高風險車種排行")
     vehicle_col = '當事者區分-類別-大類別名稱-車種'
     if vehicle_col in df_acc_filtered.columns and not df_acc_filtered.empty:
         vehicle_counts = df_acc_filtered[vehicle_col].value_counts().head(5)
         st.bar_chart(vehicle_counts)
-        st.caption("💡 數據解讀：掌握重大車禍的第一當事者主要載具（通常為機車），方便精準宣導。")
+        st.caption("數據解讀：掌握重大車禍的第一當事者主要載具（通常為機車），方便精準宣導。")
     else:
         st.write("未找到車種欄位")
 
 with insight_col3:
-    st.subheader("💡 隱藏洞察三：當事者年齡層分佈")
+    st.subheader("隱藏洞察三：當事者年齡層分佈")
     if '年齡層' in df_acc_filtered.columns and not df_acc_filtered.empty:
         # 統計各年齡層數量並依群組排序
         age_counts = df_acc_filtered['年齡層'].value_counts().sort_index()
         st.bar_chart(age_counts)
-        st.caption("💡 數據解讀：觀察『剛拿駕照青年』與『65歲以上高齡族群』的佔比。這正是我們講稿中提到的核心高風險群！")
+        st.caption("數據解讀：中老年通勤族遠遠超過 65 歲以上高齡族群與青年族群推翻了大家以為年輕人愛飆車車禍最多的刻板印象")
     else:
         st.write("未找到年齡層資料")
 
 st.markdown("---")
 
 # 6. 主要區塊三：地理資訊視覺化
-st.subheader("🗺️ 事故危險熱點與測速執法點位對照地圖")
+st.subheader("事故危險熱點與測速執法點位對照地圖")
 st.markdown("下方**紅橘色區塊為車禍熱成圖（越紅代表越危險）**，**藍色相機為固定式測速照相點**。")
 
 if not df_camera_filtered.empty:
@@ -166,7 +166,7 @@ for idx, row in df_camera_filtered.iterrows():
     
     folium.Marker(
         location=[row['latitude'], row['longitude']],
-        popup=f"📍 {addr}<br>⏱️ 速限: {limit_speed}<br>🚫 項目: {violation}",
+        popup=f" {addr}<br> 速限: {limit_speed}<br> 項目: {violation}",
         icon=folium.Icon(color='blue', icon='camera')
     ).add_to(m)
 
